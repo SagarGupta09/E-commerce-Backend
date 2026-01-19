@@ -1,24 +1,35 @@
 <?php
-
 namespace App\Providers;
 
-use App\interfaces\ProductInterface;
-use App\repositories\ProductRepository;
 use Illuminate\Support\ServiceProvider;
+use App\Interfaces\ProductInterface;
+use App\Interfaces\OrderInterface;
+use App\Repositories\ProductRepository;
+use App\Repositories\OrderRepository;
+use App\Services\ProductService;
+use App\Services\OrderService;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        $this->app->bind(ProductInterface::class,  ProductRepository::class);
+        // Repository bindings
+        $this->app->bind(ProductInterface::class, ProductRepository::class);
+        $this->app->bind(OrderInterface::class, OrderRepository::class);
+        
+        // Service bindings
+        $this->app->bind(ProductService::class, function ($app) {
+            return new ProductService($app->make(ProductInterface::class));
+        });
+        
+        $this->app->bind(OrderService::class, function ($app) {
+            return new OrderService(
+                $app->make(OrderInterface::class),
+                $app->make(ProductInterface::class)
+            );
+        });
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         //

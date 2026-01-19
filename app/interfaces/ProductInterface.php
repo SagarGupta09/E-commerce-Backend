@@ -1,13 +1,19 @@
 <?php
-
-namespace App\interfaces;
+// app/Interfaces/ProductRepositoryInterface.php
+namespace App\Interfaces;
 
 interface ProductInterface
 {
-    public function getAll();
-    public function find($id);
-    public function  create(array $data);
-    public function update(array $data);
-    public function delete($id);
+    public function getAllProducts();
+    public function getProductById($productId);
+    public function createProduct(array $productDetails);
+    public function updateProduct($productId, array $productDetails);
+    public function deleteProduct($productId);
+    public function searchProducts($keyword);
+    public function getActiveProducts();
+    public function updateStock($productId, $quantity);
 
+    public function checkStock($productId, $quantity): bool;
+   
 }
+
