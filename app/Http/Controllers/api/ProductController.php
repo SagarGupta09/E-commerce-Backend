@@ -15,12 +15,10 @@ class ProductController extends Controller
     public function __construct(ProductService $productService)
     {
         $this->productService = $productService;
-        
+
         // Only allow admin to create, update, delete products
         $this->middleware('auth:sanctum')->except(['index', 'show']);
-        $this->middleware('permission:product.create')->only(['store']);
-        $this->middleware('permission:product.edit')->only(['update']);
-        $this->middleware('permission:product.delete')->only(['destroy']);
+        $this->middleware('role:admin')->only(['store', 'update', 'destroy']);
     }
 
     public function index(): JsonResponse
@@ -43,7 +41,7 @@ class ProductController extends Controller
     {
         try {
             $product = $this->productService->createProduct($request->all());
-            
+
             return response()->json([
                 'success' => true,
                 'message' => 'Product created successfully',
@@ -61,7 +59,7 @@ class ProductController extends Controller
     {
         try {
             $product = $this->productService->getProductById($id);
-            
+
             return response()->json([
                 'success' => true,
                 'data' => $product
@@ -78,7 +76,7 @@ class ProductController extends Controller
     {
         try {
             $product = $this->productService->updateProduct($id, $request->all());
-            
+
             return response()->json([
                 'success' => true,
                 'message' => 'Product updated successfully',
@@ -96,7 +94,7 @@ class ProductController extends Controller
     {
         try {
             $this->productService->deleteProduct($id);
-            
+
             return response()->json([
                 'success' => true,
                 'message' => 'Product deleted successfully'
@@ -114,7 +112,7 @@ class ProductController extends Controller
         try {
             $keyword = $request->get('q');
             $products = $this->productService->searchProducts($keyword);
-            
+
             return response()->json([
                 'success' => true,
                 'data' => $products
