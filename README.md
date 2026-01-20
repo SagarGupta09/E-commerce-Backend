@@ -1,59 +1,207 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# eCommerce Backend API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+This is a **backend API for an eCommerce application**, built with **Laravel** and **MySQL**. It supports user authentication, role-based access, product management, cart and order processing, and category-wise product listing.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Table of Contents
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* [Features](#features)
+* [Tech Stack](#tech-stack)
+* [Installation](#installation)
+* [Configuration](#configuration)
+* [API Endpoints](#api-endpoints)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+  * [Authentication](#authentication)
+  * [Products](#products)
+  * [Cart](#cart)
+  * [Orders](#orders)
+  * [Categories](#categories)
+  * [Search](#search)
+* [Usage](#usage)
+* [License](#license)
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Features
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Authentication & User Management
 
-## Laravel Sponsors
+* User registration and login
+* Role-based access control (`admin` and `user`)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Product Management (Admin)
 
-### Premium Partners
+* CRUD operations on products
+* Products can be assigned to categories
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Shopping & Orders (User)
 
-## Contributing
+* Add items to cart
+* Checkout to place orders
+* View order history
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Categories
 
-## Code of Conduct
+* List all categories
+* Create new categories (Admin only)
+* List products by category
+* Search products within a category
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Other Features
 
-## Security Vulnerabilities
+* JSON API responses
+* Secure authentication with Laravel Sanctum
+* Input validation
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## Tech Stack
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+* **Backend:** Laravel
+* **Database:** MySQL
+* **Authentication:** Laravel Sanctum
+* **PHP Version:** >= 8.x
+
+---
+
+## Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone <repository-url>
+   cd ecommerce-backend
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   composer install
+   ```
+
+3. Copy `.env.example` to `.env` and configure your database:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Generate application key:
+
+   ```bash
+   php artisan key:generate
+   ```
+
+5. Run migrations:
+
+   ```bash
+   php artisan migrate
+   ```
+
+6. Start the server:
+
+   ```bash
+   php artisan serve
+   ```
+
+---
+
+## Configuration
+
+Edit the `.env` file to configure your database:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=ecommerce_db
+DB_USERNAME=root
+DB_PASSWORD=secret
+```
+
+---
+
+## API Endpoints
+
+### Authentication
+
+| Method | Endpoint        | Description         |
+| ------ | --------------- | ------------------- |
+| POST   | `/api/register` | Register a new user |
+| POST   | `/api/login`    | Login for users     |
+
+---
+
+### Products
+
+| Method | Endpoint             | Description                     |
+| ------ | -------------------- | ------------------------------- |
+| GET    | `/api/products`      | List all products               |
+| GET    | `/api/products/{id}` | View single product             |
+| POST   | `/api/products`      | Create new product (Admin only) |
+| PUT    | `/api/products/{id}` | Update product (Admin only)     |
+| DELETE | `/api/products/{id}` | Delete product (Admin only)     |
+
+---
+
+### Cart
+
+| Method | Endpoint             | Description                  |
+| ------ | -------------------- | ---------------------------- |
+| GET    | `/api/cart`          | View user cart               |
+| POST   | `/api/cart`          | Add item to cart             |
+| POST   | `/api/cart/checkout` | Checkout cart to place order |
+
+---
+
+### Orders
+
+| Method | Endpoint           | Description         |
+| ------ | ------------------ | ------------------- |
+| GET    | `/api/orders`      | List user orders    |
+| GET    | `/api/orders/{id}` | View specific order |
+
+---
+
+### Categories
+
+| Method | Endpoint                                           | Description                      |
+| ------ | -------------------------------------------------- | -------------------------------- |
+| GET    | `/api/categories`                                  | Get all categories               |
+| POST   | `/api/categories`                                  | Create new category (Admin only) |
+| GET    | `/api/categories/{slug}/products`                  | Get products by category         |
+| GET    | `/api/categories/{slug}/products/search?q=keyword` | Search products in a category    |
+
+**Example URLs:**
+
+* Get products in Electronics:
+
+  ```
+  http://127.0.0.1:8000/api/categories/electronics/products
+  ```
+* Search products in Electronics:
+
+  ```
+  http://127.0.0.1:8000/api/categories/electronics/products/search?q=iPhone
+  ```
+
+---
+
+### Search
+
+| Method | Endpoint                               | Description              |
+| ------ | -------------------------------------- | ------------------------ |
+| GET    | `/api/products/search?query=<keyword>` | Search products globally |
+
+---
+
+## Usage
+
+1. Use Postman, Insomnia, or any API client to interact with the endpoints.
+2. Include authentication token in the `Authorization` header for protected routes:
+
+```http
+Authorization: Bearer <token>
+```
+
+---
