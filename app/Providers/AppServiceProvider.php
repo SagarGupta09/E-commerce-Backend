@@ -1,6 +1,8 @@
 <?php
 namespace App\Providers;
 
+use App\Interfaces\CartInterface;
+use App\Repositories\CartRepository;
 use Illuminate\Support\ServiceProvider;
 use App\Interfaces\ProductInterface;
 use App\Interfaces\OrderInterface;
@@ -16,6 +18,7 @@ class AppServiceProvider extends ServiceProvider
         // Repository bindings
         $this->app->bind(ProductInterface::class, ProductRepository::class);
         $this->app->bind(OrderInterface::class, OrderRepository::class);
+         $this->app->bind(CartInterface::class, CartRepository::class);
         
         // Service bindings
         $this->app->bind(ProductService::class, function ($app) {
@@ -27,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
                 $app->make(OrderInterface::class),
                 $app->make(ProductInterface::class)
             );
+            
         });
     }
 

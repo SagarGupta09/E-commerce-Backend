@@ -2,6 +2,7 @@
 
 // routes/api.php
 use App\Http\Controllers\API\AuthController;
+use App\Http\Controllers\API\CartController;
 use App\Http\Controllers\API\ProductController;
 use App\Http\Controllers\API\OrderController;
 
@@ -19,16 +20,28 @@ Route::middleware('auth:sanctum')->group(function () {
     // Auth
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', [AuthController::class, 'me']);
-    
+
     // Orders
     Route::apiResource('orders', OrderController::class);
     Route::post('/orders/{id}/cancel', [OrderController::class, 'cancel']);
     Route::put('/orders/{id}/status', [OrderController::class, 'updateStatus']);
-    
+
     // Product management (admin only)
     Route::middleware(['role:admin'])->group(function () {
         Route::post('/products', [ProductController::class, 'store']);
         Route::put('/products/{id}', [ProductController::class, 'update']);
         Route::delete('/products/{id}', [ProductController::class, 'destroy']);
+
+       
+
     });
+     //Cart
+        Route::middleware('auth:sanctum')->group(function () {
+            Route::get('/cart', [CartController::class, 'index']);
+            Route::post('/cart', [CartController::class, 'add']);
+            Route::put('/cart', [CartController::class, 'update']);
+            Route::delete('/cart', [CartController::class, 'remove']);
+            Route::delete('/cart/clear', [CartController::class, 'clear']);
+            Route::post('/cart/checkout', [CartController::class, 'checkout']);
+        });
 });
