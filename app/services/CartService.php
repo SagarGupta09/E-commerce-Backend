@@ -37,4 +37,32 @@ class CartService
         return $this->cartRepo->clearCart($userId);
     }
     
+    public function checkoutCart($userId, $shippingAddress, $orderService)
+{
+    $cartItems = $this->getCartItems($userId);
+
+    if ($cartItems->isEmpty()) {
+        throw new \Exception("Cart is empty");
+    }
+
+    // Prepare order data
+    $orderData = [
+        'items' => $cartItems->map(function ($item) {
+            return [
+                'product_id' => $item->product_id,
+                'quantity' => $item->quantity,
+            ];
+        })->toArray(),
+        'shipping_address' => $shippingAddress,
+    ];
+
+    // Create order using OrderService
+    $order = $orderService->createOrder($userId, $orderData);
+
+    // Clear cart after order is created
+    $this->clearCart($userId);
+
+    return $order;
+}
+
 }
