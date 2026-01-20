@@ -3,6 +3,7 @@
 // routes/api.php
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\API\CartController;
+use App\Http\Controllers\API\CategoryController;
 use App\Http\Controllers\API\ProductController;
 use App\Http\Controllers\API\OrderController;
 
@@ -32,16 +33,26 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/products/{id}', [ProductController::class, 'update']);
         Route::delete('/products/{id}', [ProductController::class, 'destroy']);
 
-       
+
 
     });
-     //Cart
-        Route::middleware('auth:sanctum')->group(function () {
-            Route::get('/cart', [CartController::class, 'index']);
-            Route::post('/cart', [CartController::class, 'add']);
-            Route::put('/cart', [CartController::class, 'update']);
-            Route::delete('/cart', [CartController::class, 'remove']);
-            Route::delete('/cart/clear', [CartController::class, 'clear']);
-            Route::post('/cart/checkout', [CartController::class, 'checkout']);
-        });
+    //Cart
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get('/cart', [CartController::class, 'index']);
+        Route::post('/cart', [CartController::class, 'add']);
+        Route::put('/cart', [CartController::class, 'update']);
+        Route::delete('/cart', [CartController::class, 'remove']);
+        Route::delete('/cart/clear', [CartController::class, 'clear']);
+        Route::post('/cart/checkout', [CartController::class, 'checkout']);
+    });
+    Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
+        Route::post('/categories', [CategoryController::class, 'store']);
+    });
+
+    Route::get('/categories', [CategoryController::class, 'index']);
+    Route::get('/categories/{slug}/products', function ($slug) {
+    $category = \App\Models\Category::where('slug', $slug)->firstOrFail();
+    return $category->products;
+});
+
 });

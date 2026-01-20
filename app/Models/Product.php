@@ -25,6 +25,13 @@ class Product extends Model
     {
         return $this->hasMany(OrderItem::class);
     }
+    // app/Models/Product.php
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
 
     public function scopeActive($query)
     {
