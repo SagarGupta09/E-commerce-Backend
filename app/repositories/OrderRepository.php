@@ -54,28 +54,35 @@ class OrderRepository implements OrderInterface
     }
 
     public function createOrderItems($orderId, array $items)
-    {
-        $order = $this->getOrderById($orderId);
-        
-        foreach ($items as $item) {
-            $product = Product::find($item['product_id']);
-            
-            $orderItem = new OrderItem([
-                'product_id' => $item['product_id'],
-                'quantity' => $item['quantity'],
-                'price' => $product->price,
-                'subtotal' => $product->price * $item['quantity']
-            ]);
-            
-            $order->items()->save($orderItem);
-        }
-        
-        // Update order total
-        $order->total_amount = $order->items->sum('subtotal');
-        $order->save();
-        
-        return $order->load('items.product');
+{
+    $order = $this->getOrderById($orderId);
+
+    $totalAmount = 0; // Initialize total
+
+    foreach ($items as $item) {
+        $product = Product::findOrFail($item['product_id']);
+
+        $subtotal = $product->price * $item['quantity'];
+        $totalAmount += $subtotal;
+
+        $orderItem = new OrderItem([
+            'product_id' => $product->id,
+            'quantity'   => $item['quantity'],
+            'price'      => $product->price,
+            'subtotal'   => $subtotal
+        ]);
+
+        $order->items()->save($orderItem);
     }
+
+    // ✅ Use local variable, not relationship
+    $order->total_amount = $totalAmount;
+    $order->save();
+
+    return $order->load('items.product', 'user');
+}
+
+    
 
     public function getOrderWithItems($orderId)
     {
