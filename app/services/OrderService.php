@@ -62,6 +62,7 @@ class OrderService
             // Add items to order
             $order = $this->orderRepository->createOrderItems($order->id, $orderData['items']);
 
+            \Log::info('Order created via service', ['order_id' => $order->id]);
             return $order;
         });
     }

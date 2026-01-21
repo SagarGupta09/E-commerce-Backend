@@ -17,14 +17,17 @@ class ProductRequest extends FormRequest
             'description' => 'nullable|string',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
-            'is_active' => 'boolean'
+            'is_active' => 'boolean',
+            'category_id' => 'nullable|exists:categories,id',
+            'category_name' => 'nullable|string|max:255'
         ];
 
         if ($this->isMethod('POST')) {
-            $rules['image'] = 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048';
+            $rules['image'] = 'nullable|string|max:2048'; // Changed to allow string URL
         } else {
-            $rules['image'] = 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048';
+            $rules['image'] = 'nullable|string|max:2048';
         }
+
 
         return $rules;
     }

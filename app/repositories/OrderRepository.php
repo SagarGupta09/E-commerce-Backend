@@ -23,12 +23,8 @@ class OrderRepository implements OrderInterface
 
     public function createOrder(array $orderDetails)
     {
-        return DB::transaction(function () use ($orderDetails) {
-            // Create order
-            $order = Order::create($orderDetails);
-            
-            return $order;
-        });
+        // Transaction handled by Service layer
+        return Order::create($orderDetails);
     }
 
     public function updateOrderStatus($orderId, $status)

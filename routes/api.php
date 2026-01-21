@@ -17,6 +17,12 @@ Route::get('/products/search', [ProductController::class, 'search']);
 Route::get('/products/{id}', [ProductController::class, 'show']);
 
 // Protected routes
+Route::get('/categories', [CategoryController::class, 'index']);
+Route::get('/categories/{slug}/products', function ($slug) {
+    $category = \App\Models\Category::where('slug', $slug)->firstOrFail();
+    return $category->products;
+});
+
 Route::middleware('auth:sanctum')->group(function () {
     // Auth
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -48,11 +54,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
         Route::post('/categories', [CategoryController::class, 'store']);
     });
-
-    Route::get('/categories', [CategoryController::class, 'index']);
-    Route::get('/categories/{slug}/products', function ($slug) {
-    $category = \App\Models\Category::where('slug', $slug)->firstOrFail();
-    return $category->products;
-});
 
 });

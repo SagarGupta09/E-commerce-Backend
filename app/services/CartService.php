@@ -2,6 +2,7 @@
 namespace App\Services;
 
 use App\Interfaces\CartInterface;
+use App\Services\OrderService;
 
 class CartService
 {
