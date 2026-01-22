@@ -119,8 +119,8 @@ class CartController extends Controller
     Stripe::setApiKey(config('services.stripe.secret'));
 
     $paymentIntent = PaymentIntent::create([
-        'amount' => (int) round($cartTotal * 100), // INR → paise
-        'currency' => 'inr',
+        'amount' => (int) round($cartTotal*100), 
+        'currency' => 'usd',
         'metadata' => [
             'user_id' => $user->id
         ],
