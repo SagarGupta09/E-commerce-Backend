@@ -65,5 +65,15 @@ class CartService
 
     return $order;
 }
+public function getCartTotal($userId)
+{
+    $cartItems = $this->cartRepo->getCartItems($userId);
+
+    return $cartItems->sum(function ($item) {
+        return $item->product->price * $item->quantity;
+    });
+}
+
+
 
 }

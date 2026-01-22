@@ -50,6 +50,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/cart', [CartController::class, 'remove']);
         Route::delete('/cart/clear', [CartController::class, 'clear']);
         Route::post('/cart/checkout', [CartController::class, 'checkout']);
+        Route::post('/checkout/stripe', [CartController::class, 'stripeCheckout']);
+        Route::post('/checkout/stripe/confirm', [CartController::class, 'stripeConfirm']);
+
     });
     Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
         Route::post('/categories', [CategoryController::class, 'store']);

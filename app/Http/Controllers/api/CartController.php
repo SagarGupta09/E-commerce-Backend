@@ -5,6 +5,10 @@ use App\Http\Controllers\Controller;
 use App\Services\CartService;
 use Illuminate\Http\Request;
 use App\Services\OrderService;
+use Stripe\Stripe;
+use Stripe\PaymentIntent;
+use App\Models\Order;
+
 
 class CartController extends Controller
 {
@@ -99,6 +103,91 @@ class CartController extends Controller
             ], 400);
         }
     }
+   public function stripeCheckout(Request $request)
+{
+    $user = auth()->user();
 
+    $cartTotal = $this->cartService->getCartTotal($user->id);
+
+    if ($cartTotal <= 0) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Cart is empty'
+        ], 400);
+    }
+
+    Stripe::setApiKey(config('services.stripe.secret'));
+
+    $paymentIntent = PaymentIntent::create([
+        'amount' => (int) round($cartTotal * 100), // INR → paise
+        'currency' => 'inr',
+        'metadata' => [
+            'user_id' => $user->id
+        ],
+    ]);
+
+    return response()->json([
+        'success' => true,
+        'client_secret' => $paymentIntent->client_secret
+    ]);
 }
+
+public function stripeConfirm(Request $request)
+{
+    $request->validate([
+        'payment_intent_id' => 'required|string',
+        'shipping_address' => 'required|string',
+    ]);
+
+    $user = auth()->user(); // ✅ defined
+
+    $cartItems = $this->cartService->getCartItems($user->id);
+
+    if ($cartItems->isEmpty()) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Cart is empty'
+        ], 400);
+    }
+
+    $totalAmount = $this->cartService->getCartTotal($user->id);
+
+    $order = Order::create([
+        'user_id' => $user->id,
+        'payment_method' => 'stripe',
+        'payment_status' => 'paid',
+        'stripe_payment_id' => $request->payment_intent_id,
+        'total_amount' => $totalAmount,
+        'shipping_address' => $request->shipping_address,
+        'status' => 'confirmed',
+    ]);
+
+    foreach ($cartItems as $item) {
+        $order->items()->create([
+            'product_id' => $item->product_id,
+            'quantity' => $item->quantity,
+            'price' => $item->product->price,
+        ]);
+    }
+
+    $this->cartService->clearCart($user->id);
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Payment successful, order placed',
+        'order' => $order
+    ]);
+
+// Clear cart
+    $user->cartItems()->delete();
+
+    return response()->json([
+        'message' => 'Payment successful, order placed'
+    ]);
+    
+}
+}
+
+
+    
 
